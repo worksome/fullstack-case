@@ -20,6 +20,8 @@ class Freelancer extends Model
         'email',
         'currency',
         'market',
+        'country',
+        'city',
     ];
 
     /**
@@ -28,5 +30,28 @@ class Freelancer extends Model
     public function companies()
     {
         return $this->belongsToMany(Company::class);
+    }
+
+    /**
+     * Generate initials for the freelancer avatar.
+     */
+    public function getAvatarAttribute(): string
+    {
+        if (empty($this->name)) {
+            return '?';
+        }
+
+        // Split name into words and get first letter of each
+        $words = explode(' ', trim($this->name));
+        $initials = '';
+        
+        foreach ($words as $word) {
+            if (!empty($word)) {
+                $initials .= strtoupper($word[0]);
+            }
+        }
+
+        // Limit to maximum 2 initials
+        return substr($initials, 0, 2);
     }
 }

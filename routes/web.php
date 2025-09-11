@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TrustedContactsController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [TrustedContactsController::class, 'index'])->name('trusted-contacts');
