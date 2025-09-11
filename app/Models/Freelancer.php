@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\FreelancerFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Freelancer extends Model
 {
-    /** @use HasFactory<\Database\Factories\FreelancerFactory> */
+    /** @use HasFactory<FreelancerFactory> */
     use HasFactory;
 
     /**
@@ -22,6 +23,15 @@ class Freelancer extends Model
         'market',
         'country',
         'city',
+    ];
+
+    /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'avatar',
     ];
 
     /**
@@ -44,7 +54,7 @@ class Freelancer extends Model
         // Split name into words and get first letter of each
         $words = explode(' ', trim($this->name));
         $initials = '';
-        
+
         foreach ($words as $word) {
             if (!empty($word)) {
                 $initials .= strtoupper($word[0]);

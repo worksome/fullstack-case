@@ -1,61 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Worksome Fullstack Case - Trusted Contacts
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is a Laravel + Vue.js application that demonstrates a "Trusted Contacts" feature for managing freelancers in a company's talent pool.
 
-## About Laravel
+## 🚀 Local Setup Instructions
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Prerequisites
+- PHP 8.2+
+- Composer
+- Node.js 18+
+- NPM
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Installation Steps
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone and Setup**
+   ```bash
+   git clone worksome/fullstack-case
+   cd fullstack-case
+   composer install
+   npm install
+   ```
 
-## Learning Laravel
+2. **Environment Configuration**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+3. **Database Setup**
+   ```bash
+   # The project uses SQLite by default
+   touch database/database.sqlite
+   php artisan migrate --seed
+   ```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+4. **Build Assets**
+   ```bash
+   # For development
+   npm run dev
+   
+   # For production
+   npm run build
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. **Start the Application**
+   ```bash
+   php artisan serve
+   ```
 
-## Laravel Sponsors
+6. **Access the Application**
+   - Visit: `http://localhost:8000`
+   - The app will display a table of trusted contacts with sample data
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📋 Interview Case Requirements
 
-### Premium Partners
+### Context
+In Worksome, clients can add workers as "Trusted Contacts" to their Talent Pool for future hires. This application demonstrates the foundation for such a system and proposes a **Notes feature** for Trusted Contacts.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Current Implementation
+- ✅ **Trusted Contacts List**: Displays freelancers with names, skills, and location
+- ✅ **Contact Details**: Click on any contact to view their profile in a sidebar
+- ✅ **Clean Data Architecture**: Proper Laravel models and relationships
+- ✅ **Modern Frontend**: Vue.js with Tailwind CSS for responsive UI
 
-## Contributing
+### Notes Feature Requirements
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The Notes feature should allow client users to share internal information on workers in their Talent Pool:
 
-## Code of Conduct
+#### Core Requirements:
+- A note has a relation to the company and the Trusted Contact
+- A Trusted Contact can have more than one note  
+- Company users should be able to create, read, update and delete notes
+- The UI should be fully responsive without page reloads
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🏗️ Current Architecture
 
-## Security Vulnerabilities
+### Database Schema
+```sql
+-- Current Tables
+companies (id, name, currency, market)
+freelancers (id, name, email, currency, market, country, city)
+company_freelancer (id, company_id, freelancer_id, skills)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Models & Relationships
+- **Company** ↔ **Freelancer** (Many-to-Many via `company_freelancer`)
+- **Freelancer**: Has avatar accessor for initials generation
+- **CompanyFreelancer**: Pivot model with skills (JSON array)
 
-## License
+### Frontend Architecture
+- **Vue.js 3** with Composition API
+- **Tailwind CSS** for styling
+- **Component Structure**:
+  - `TrustedContacts.vue` - Main table view
+  - `ContactSlider.vue` - Profile sidebar
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 💭 Discussion Areas for Notes Feature
+
+Please share your thoughts on the following areas for implementing the Notes feature:
+
+### 1. Data Architecture
+- Relations, database schema, types etc.
+
+### 2. Backend Implementation  
+- Controllers, classes, models, API etc.
+
+### 3. Frontend Implementation
+- Components, styling, state management, validation, API etc.
+
+### 4. Additional Topics
+You're welcome to share thoughts about related topics in the context of this feature, such as:
+- User permissions
+- Performance
+- Security
+- Testing
+- Notifications
+- UX
+- Additional functionality for the feature
+- 
+## 🔧 Technology Stack
+
+- **Backend**: Laravel 11, PHP 8.2+
+- **Frontend**: Vue.js 3, Tailwind CSS
+- **Database**: SQLite (development), MySQL/PostgreSQL (production)
+- **Build Tools**: Vite
+- **Styling**: Tailwind CSS v4
+
+---
+
+*This application demonstrates modern Laravel development practices with clean architecture, proper relationships, and a responsive Vue.js frontend.*
